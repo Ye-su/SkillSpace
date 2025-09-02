@@ -1,0 +1,18 @@
+server:
+  port: 48080
+
+spring:
+  application:
+    name: minio-upload
+  # Servlet 配置
+  servlet:
+    # 文件上传相关配置项
+    multipart:
+      max-file-size: 3096MB # 单个文件大小
+      max-request-size: 30960MB # 设置总上传的文件大小
+minio:
+  endpoint: http://localhost:9000
+  accessKey: root
+  secretKey: rootroot
+  bucketName: test
+  minShardSize: 5242880
