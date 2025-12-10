@@ -4,6 +4,7 @@ import com.example.minioupload.service.MinioAsyncService;
 import io.minio.BucketExistsArgs;
 import io.minio.MinioClient;
 import jakarta.annotation.Resource;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,12 +15,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/minio")
 @Slf4j
+@AllArgsConstructor
 public class MinioWeb {
-    @Resource
-    private MinioClient minioClient;
+    private final MinioClient minioClient;
 
-    @Resource
-    private MinioAsyncService minioAsyncService;
+    private final MinioAsyncService minioAsyncService;
 
     // 异步分片上传
     @PostMapping("/async-upload")
